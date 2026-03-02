@@ -42,6 +42,17 @@ void categorize_temperature (float celsius) {
         printf("Extreme Heat. Avoid going outside.\n");
     }
 }
+
+/*
+  Option for Retry Function:
+  Gives the user the option if they want to try again after their error.
+*/
+int option_retry() {
+    char retry;
+    printf("Would you like to try again (y/n)?: ");
+    scanf(" %c", &retry);
+    return (retry == 'y');
+}
  
 int main(){
     float temp;
@@ -51,17 +62,31 @@ int main(){
         // Ask for the input temperature while validating the input
         printf("Enter the temperature: ");
         if (scanf("%f", &temp) != 1) {
-            printf("Error: Not a valid temperature. Try again.\n");
+            printf("\nError: Not a valid temperature.\n");
             while (getchar() != '\n'); // Clear the input buffer
-            continue; // Start over if invalid
+
+            // Ask to try again
+            if (option_retry()) {
+                printf("\n");
+                continue; // Start over if invalid
+            }
+
+            break; // Break if yes was not selected
         }
 
         // Ask for the temperature scale while validating the input
         printf("Choose the temperature scale (Fahrenheit = 1, Celsius = 2, Kelvin = 3): ");
         if (scanf("%d", &scale) != 1) {
-            printf("Error: Not a valid scale. Try again.\n");
+            printf("\nError: Not a valid scale.\n");
             while (getchar() != '\n'); // Clear the input buffer
-            continue; // Start over if invalid
+            
+            // Ask to try again
+            if (option_retry()) {
+                printf("\n");
+                continue; // Start over if invalid
+            }
+
+            break; // Break if yes was not selected
         }
 
         // Convert input to Celsius for standard conversions and set the input scale
@@ -78,36 +103,71 @@ int main(){
         } else if (scale == 3) {
 
             if (temp < 0) {
-                printf("\nError: Kelvin cannot be negative. Please try again.\n\n");
-                continue; // Start over since it's invalid
+                printf("\nError: Kelvin cannot be negative.\n");
+
+                // Ask to try again 
+                if (option_retry()) {
+                    printf("\n");
+                    continue; // Start over if invalid
+                }
+
+                break; // Break if yes was not selected
             }
 
             temp_celsius = kelvin_to_celsius(temp);
             input_scale = 'K';
 
         } else {
-            printf("\nError: Not a valid scale. Try again.\n\n");
-            continue; // Start over since it's invalid
+            printf("\nError: Not a valid scale.\n");
+
+            // Ask to try again
+            if (option_retry()) {
+                printf("\n");
+                continue; // Start over if invalid
+            }
+
+            break; // Break if yes was not selected
         }
 
         // Check for extreme temperatures and if found, jump back to condition check of the while loop
         if (temp_celsius < -95 || temp_celsius > 65) {
-            printf("\nError: Temperature not realistic. Please try again.\n\n");
-            continue; // Start over since it's invalid
+            printf("\nError: Temperature not realistic.\n");
+
+            // Ask to try again
+            if (option_retry()) {
+                printf("\n");
+                continue; // Start over if invalid
+            }
+
+            break; // Break if yes was not selected
         }
 
         // Get input for the scale to convert to
         printf("Choose the conversion target (Fahrenheit = 1, Celsius = 2, Kelvin = 3): ");
         if (scanf("%d", &target) != 1) {
-            printf("\nError: Not a valid target. Try again.\n\n");
+            printf("\nError: Not a valid target.\n");
             while (getchar() != '\n');  // Clear the input buffer
-            continue; // Start over if invalid
+
+            // Ask to try again
+            if (option_retry()) {
+                printf("\n");
+                continue; // Start over if invalid
+            }
+
+            break; // Break if yes was not selected
         }
 
         // Not allowed to convert to the same scale, so jump back to condition check of the while loop
         if (scale == target) {
-            printf("\nError: Input and target scales are the same. Try again.\n\n");
-            continue; // Start over since it's invalid
+            printf("\nError: Input and target scales are the same.\n");
+
+            // Ask to try again
+            if (option_retry()) {
+                printf("\n");
+                continue; // Start over if invalid
+            }
+
+            break; // Break if yes was not selected
         }
 
         // Based on the target, convert to that temperature scale and set the target
@@ -126,8 +186,15 @@ int main(){
             target_scale = 'K';
 
         } else {
-            printf("\nError: Not a valid target. Try again.\n\n");
-            continue; // Start over since it's invalid
+            printf("\nError: Not a valid target.\n");
+
+            // Ask to try again
+            if (option_retry()) {
+                printf("\n");
+                continue; // Start over if invalid
+            }
+
+            break; // Break if yes was not selected
         }
 
         // Output to display
